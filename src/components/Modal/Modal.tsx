@@ -1,4 +1,4 @@
- import { useEffect } from 'react';
+import { useEffect } from 'react';
 import type { ReactNode, MouseEvent } from 'react';
 import { createPortal } from 'react-dom';
 
@@ -19,9 +19,11 @@ export default function Modal({ children, onClose }: ModalProps) {
       }
     };
 
+    document.body.style.overflow = 'hidden';
     window.addEventListener('keydown', handleEscape);
 
     return () => {
+      document.body.style.overflow = '';
       window.removeEventListener('keydown', handleEscape);
     };
   }, [onClose]);

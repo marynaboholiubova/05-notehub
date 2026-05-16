@@ -32,6 +32,7 @@ export default function App() {
         perPage: 12,
         search,
       }),
+    placeholderData: previousData => previousData,
   });
 
   return (
